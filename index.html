@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuest - Interactive Learning Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Comic+Neue:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Enhanced Floating decorative elements -->
+        <div class="floating floating-1">✏️</div>
+        <div class="floating floating-2">📚</div>
+        <div class="floating floating-3">🎒</div>
+        <div class="floating floating-4">🧮</div>
+        <div class="floating floating-5">✏️</div>
+        <div class="floating floating-6">📚</div>
+        
+        <!-- New cute graphics -->
+        <div class="graphic graphic-1">🌟</div>
+        <div class="graphic graphic-2">🌈</div>
+        <div class="graphic graphic-3">🎨</div>
+        
+        <!-- Home Page -->
+        <div id="home-page" class="home-container animate__animated animate__fadeIn">
+            <h1 class="logo">EduQuest</h1>
+            <p class="tagline">Where learning meets fun! Discover your learning style with our interactive quizzes.</p>
+            
+            <div class="login-options">
+                <button 
+                    id="student-signup-btn"
+                    class="login-btn student-btn animate__animated animate__bounceInLeft"
+                >
+                    📝 Student Sign Up
+                </button>
+                <button 
+                    id="student-login-btn"
+                    class="login-btn student-btn animate__animated animate__bounceInLeft"
+                >
+                    🔑 Student Login
+                </button>
+                <button 
+                    id="teacher-btn"
+                    class="login-btn teacher-btn animate__animated animate__bounceInRight"
+                >
+                    👩‍🏫 Teacher Login
+                </button>
+            </div>
+        </div>
+        
+        <!-- Student Signup Form -->
+        <div id="signup-page" class="signup-container hidden">
+            <h2 class="signup-title">Student Registration</h2>
+            
+            <form id="signup-form">
+                <div class="form-group">
+                    <label class="form-label required">First Name</label>
+                    <input
+                        type="text"
+                        id="firstName"
+                        class="form-input"
+                        placeholder="Enter your first name"
+                        required
+                    />
+                    <span id="firstName-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Last Name</label>
+                    <input
+                        type="text"
+                        id="lastName"
+                        class="form-input"
+                        placeholder="Enter your last name"
+                        required
+                    />
+                    <span id="lastName-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Parent Email</label>
+                    <input
+                        type="email"
+                        id="parentEmail"
+                        class="form-input"
+                        placeholder="Enter parent's email"
+                        required
+                    />
+                    <span id="parentEmail-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Student Email</label>
+                    <input
+                        type="email"
+                        id="studentEmail"
+                        class="form-input"
+                        placeholder="Enter your email (optional)"
+                    />
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        class="form-input"
+                        placeholder="Create a password"
+                        required
+                    />
+                    <span id="password-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        class="form-input"
+                        placeholder="Confirm your password"
+                        required
+                    />
+                    <span id="confirmPassword-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        class="form-input"
+                        placeholder="Enter phone number"
+                        required
+                        maxlength="10"
+                    />
+                    <span id="phone-error" class="phone-error">Phone number must be 10 digits</span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Grade Group</label>
+                    <select id="grade" class="form-input" required>
+                        <option value="">Select Grade Group</option>
+                        <option value="1-3">Grade 1-3</option>
+                        <option value="4-6">Grade 4-6</option>
+                        <option value="7-10">Grade 7-10</option>
+                    </select>
+                    <span id="grade-error" class="error-message hidden"></span>
+                </div>
+                
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+            <button id="back-to-home-from-signup" class="submit-btn" style="margin-top: 1rem;">Back to Home</button>
+        </div>
+        
+        <!-- Student Login Form -->
+        <div id="login-page" class="signup-container hidden">
+            <h2 class="signup-title">Student Login</h2>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label required">Parent Email</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        class="form-input"
+                        placeholder="Enter parent's email"
+                        required
+                    />
+                    <span id="loginEmail-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        class="form-input"
+                        placeholder="Enter your password"
+                        required
+                    />
+                    <span id="loginPassword-error" class="error-message hidden"></span>
+                </div>
+                
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <button id="back-to-home-from-login" class="submit-btn" style="margin-top: 1rem;">Back to Home</button>
+        </div>
+
+        <!-- Teacher Login Form -->
+        <div id="teacher-login-page" class="signup-container hidden">
+            <h2 class="signup-title">Teacher Portal Login</h2>
+            <form id="teacher-login-form">
+                <div class="form-group">
+                    <label class="form-label required">Teacher Email</label>
+                    <input
+                        type="email"
+                        id="teacherLoginEmail"
+                        class="form-input"
+                        placeholder="Enter teacher email"
+                        required
+                    />
+                    <span id="teacherLoginEmail-error" class="error-message hidden"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Password</label>
+                    <input
+                        type="password"
+                        id="teacherLoginPassword"
+                        class="form-input"
+                        placeholder="Enter password"
+                        required
+                    />
+                    <span id="teacherLoginPassword-error" class="error-message hidden"></span>
+                </div>
+
+                <button type="submit" class="submit-btn">Login as Teacher</button>
+            </form>
+            <button id="back-to-home-from-teacher-login" class="submit-btn" style="margin-top: 1rem;">Back to Home</button>
+        </div>
+        
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="hidden">
+            <div class="dashboard-container">
+                <h2 class="dashboard-title">Welcome, <span id="student-name"></span>!</h2>
+                <div class="dashboard-options">
+                    <button id="take-test-btn" class="dashboard-btn test-btn">
+                        <i class="fas fa-graduation-cap"></i>
+                        Take Test
+                    </button>
+                    <button id="take-demo-btn" class="dashboard-btn demo-btn">
+                        <i class="fas fa-video"></i>
+                        Take Demo
+                    </button>
+                </div>
+                <button id="logout-btn" class="submit-btn" style="margin-top: 2rem;">Logout</button>
+            </div>
+        </div>
+        
+        <!-- Teacher Login -->
+        <div id="teacher-page" class="teacher-container hidden">
+            <div class="teacher-header">
+                <h2 class="teacher-title floating">
+                    <i class="fas fa-chalkboard-teacher"></i> Teacher Portal
+                </h2>
+                
+                <div class="teacher-controls">
+                    <div class="search-container">
+                        <input type="text" id="student-search" class="search-input" placeholder="Search students...">
+                        <button id="search-btn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <button id="refresh-students" class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <div class="meeting-controls">
+                        <button id="start-meeting-btn" class="meeting-btn start-meeting">
+                            <i class="fas fa-video"></i> Start Live Class
+                        </button>
+                        <button id="stop-meeting-btn" class="meeting-btn stop-meeting hidden">
+                            <i class="fas fa-stop"></i> End Class
+                        </button>
+                        <div id="meeting-status" class="meeting-status hidden">
+                            <span class="status-indicator"></span>
+                            <span>Class Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-container-teacher">
+                <div class="stats-container">
+                    <div class="stat-card floating" style="animation-delay: 0.1s">
+                        <div class="stat-value" id="total-students">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card floating" style="animation-delay: 0.2s">
+                        <div class="stat-value" id="avg-iq">0</div>
+                        <div class="stat-label">Avg IQ Score</div>
+                    </div>
+                    <div class="stat-card floating" style="animation-delay: 0.3s">
+                        <div class="stat-value" id="avg-eq">0</div>
+                        <div class="stat-label">Avg EQ Score</div>
+                    </div>
+                    <div class="stat-card floating" style="animation-delay: 0.4s">
+                        <div class="stat-value" id="fast-learners">0</div>
+                        <div class="stat-label">Fast Learners</div>
+                    </div>
+                </div>
+                
+                <div class="students-table-container">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Grade Group</th>
+                                <th>Parent Email</th>
+                                <th>Signup Date</th>
+                                <th>IQ Score</th>
+                                <th>EQ Score</th>
+                                <th>Pace</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                            <!-- Students will be loaded here -->
+                            <tr>
+                                <td colspan="9" class="no-students">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination-controls">
+                    <button id="prev-page" class="pagination-btn" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <span id="page-info">Page 1 of 1</span>
+                    <button id="next-page" class="pagination-btn" disabled>
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Student Details Modal -->
+            <div id="student-modal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modal-title" class="modal-title">
+                            <i class="fas fa-user-graduate"></i> Student Details
+                        </h3>
+                        <button id="close-modal" class="close-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="student-info-container">
+                            <div class="student-info-left">
+                                <div class="info-item">
+                                    <span class="info-label">Full Name:</span>
+                                    <span id="detail-name" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Grade Group:</span>
+                                    <span id="detail-grade" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Parent Email:</span>
+                                    <span id="detail-parent-email" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Student Email:</span>
+                                    <span id="detail-student-email" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Phone:</span>
+                                    <span id="detail-phone" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Signup Date:</span>
+                                    <span id="detail-signup-date" class="info-value"></span>
+                                </div>
+                            </div>
+                            <div class="student-info-right">
+                                <div class="score-card iq-score floating" style="animation-delay: 0.1s">
+                                    <div class="score-label">IQ Score</div>
+                                    <div class="score-value" id="detail-iq-score">--</div>
+                                </div>
+                                <div class="score-card eq-score floating" style="animation-delay: 0.2s">
+                                    <div class="score-label">EQ Score</div>
+                                    <div class="score-value" id="detail-eq-score">--</div>
+                                </div>
+                                <div class="pace-indicator floating" style="animation-delay: 0.3s">
+                                    <div class="pace-label">Learning Pace</div>
+                                    <div class="pace-value" id="detail-pace">--</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mood-analysis-section">
+                            <h4 class="section-title">
+                                <i class="fas fa-smile"></i> Mood Analysis
+                            </h4>
+                            <div id="mood-chart" class="chart-container"></div>
+                            <div id="mood-details" class="mood-details"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="contact-parent" class="modal-action-btn">
+                            <i class="fas fa-envelope"></i> Contact Parent
+                        </button>
+                        <button id="download-report" class="modal-action-btn">
+                            <i class="fas fa-file-download"></i> Download Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="back-to-home-from-teacher" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </button>
+        </div>
+        
+        <!-- Quiz Page -->
+        <div id="quiz-page" class="quiz-container hidden">
+            <div class="quiz-header">
+                <h2 class="quiz-title" id="quiz-type">IQ Quiz</h2>
+                <div class="quiz-progress" id="quiz-progress">Question 1 of 10</div>
+            </div>
+            
+            <div class="question-container">
+                <h3 class="question-text" id="question-text">What is 12 + 15?</h3>
+                <div id="question-visual" class="question-visual hidden">
+                    <div class="visual-emoji">🎨</div>
+                    <p class="visual-text">Let's color the correct answer!</p>
+                </div>
+                <div class="options-grid" id="options-container">
+                    <button class="option-btn" data-option="1">27</button>
+                    <button class="option-btn" data-option="2">25</button>
+                    <button class="option-btn" data-option="3">30</button>
+                    <button class="option-btn" data-option="4">22</button>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button id="prev-btn" class="nav-btn prev-btn" disabled>Previous</button>
+                <button id="next-btn" class="nav-btn next-btn">Next</button>
+                <button id="submit-quiz" class="nav-btn submit-btn hidden">Submit Quiz</button>
+            </div>
+        </div>
+        
+        <!-- Results Page -->
+        <div id="results-page" class="results-container hidden">
+            <h2 class="results-title">Quiz Results</h2>
+            <div id="student-info" style="text-align: center; margin-bottom: 1rem;"></div>
+            
+            <div class="learning-pace pace-medium" id="learning-pace">
+                Your Learning Pace: Medium
+            </div>
+            
+            <div class="result-section">
+                <h3 class="section-title">IQ Quiz Results</h3>
+                <div id="iq-results">
+                    <!-- Results will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <h3 class="section-title">EQ Quiz Results</h3>
+                <div id="eq-results">
+                    <!-- Results will be inserted here by JavaScript -->
+                </div>
+            </div>
+    
+            <div class="result-section">
+                <h3 class="section-title">Mood Analysis</h3>
+                <div id="mood-results">
+                    <!-- Mood results will be inserted here -->
+                </div>
+            </div>
+            
+            <button id="restart-btn" class="submit-btn" style="margin-top: 2rem;">Start New Quiz</button>
+            <button id="back-to-dashboard-from-results" class="submit-btn" style="margin-top: 1rem;">Back to Dashboard</button>
+        </div>
+        
+        <!-- Demo Class Page -->
+        <div id="demo-page" class="demo-container hidden">
+            <h2 class="demo-title">Interactive Demo Class</h2>
+            <p class="demo-subtitle">Experience a guided class with live attention tracking, missions, and downloadable resources.</p>
+            
+            <div class="demo-layout">
+                <div class="demo-left">
+                    <div class="video-container">
+                        <video 
+                            id="demo-video" 
+                            autoplay 
+                            playsinline 
+                            muted 
+                            loop 
+                            data-default-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                            src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                        >
+                            Your browser does not support the video tag.
+                        </video>
+                        <div id="sleep-detection">Eyes Closed!</div>
+                    </div>
+                    
+                    <div class="demo-controls">
+                        <button id="start-demo" class="control-btn">
+                            <i class="fas fa-play"></i> Start Live Attention Tracking
+                        </button>
+                        <button id="stop-demo" class="control-btn" disabled>
+                            <i class="fas fa-stop"></i> Stop Tracking
+                        </button>
+                        <button id="join-class" class="control-btn">
+                            <i class="fas fa-users"></i> Join Live Class
+                        </button>
+                    </div>
+                    
+                    <div class="demo-stats">
+                        <div class="stat-box">
+                            <div class="stat-value" id="attention-level">0%</div>
+                            <div class="stat-label">Attention Level</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="focus-time">0s</div>
+                            <div class="stat-label">Focused Time</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="distractions">0</div>
+                            <div class="stat-label">Distractions</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="demo-right">
+                    <div class="demo-card" id="demo-spotlight">
+                        <h3>Spotlight Lesson</h3>
+                        <p id="demo-spotlight-text">Loading lesson...</p>
+                        <div class="demo-progress">
+                            <div class="demo-progress-fill" id="demo-progress-fill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-card">
+                        <h3>Today's Agenda</h3>
+                        <ul class="demo-agenda" id="demo-agenda-list"></ul>
+                        <div id="agenda-progress" class="agenda-progress">
+                            <div class="progress-bar">
+                                <div id="agenda-progress-fill" class="progress-fill"></div>
+                            </div>
+                            <span id="agenda-progress-text">0% Complete</span>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-card">
+                        <h3>Interactive Missions</h3>
+                        <div id="demo-missions" class="demo-missions"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-resources">
+                <div class="demo-card resource-card">
+                    <h3>Downloadables</h3>
+                    <ul id="demo-resources-list" class="resource-list"></ul>
+                </div>
+                <div class="demo-card resource-card">
+                    <h3>Live Feedback</h3>
+                    <div id="demo-feedback" class="feedback-list"></div>
+                </div>
+            </div>
+            
+            <button id="back-to-dashboard-from-demo" class="submit-btn" style="margin-top: 2rem;">Back to Dashboard</button>
+            <button id="download-attention-report" class="submit-btn" style="margin-top: 1rem; background: var(--info);">
+                <i class="fas fa-file-download"></i> Download Attention Report
+            </button>
+        </div>
+        
+        <!-- Live Meeting Page -->
+        <div id="live-meeting-page" class="live-meeting-container hidden">
+            <div class="meeting-header">
+                <h2 class="meeting-title">
+                    <i class="fas fa-video"></i> Live Class Session
+                </h2>
+                <div id="meeting-info" class="meeting-info">
+                    <span id="meeting-id-display"></span>
+                    <span id="participant-count">0 participants</span>
+                </div>
+            </div>
+            
+            <div id="meeting-not-active" class="meeting-notice">
+                <div class="notice-content">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <h3>No Active Meeting</h3>
+                    <p>The teacher has not started a live class yet. Please check back later or contact your teacher.</p>
+                    <button id="refresh-meeting-status" class="submit-btn">Refresh Status</button>
+                    <button id="back-from-meeting" class="submit-btn" style="margin-top: 1rem; background: var(--light); color: var(--dark);">Go Back</button>
+                </div>
+            </div>
+            
+            <div id="meeting-active-content" class="meeting-content hidden">
+                <div class="video-grid" id="video-grid">
+                    <!-- Video streams will be added here -->
+                </div>
+                
+                <div class="meeting-controls-bar">
+                    <button id="toggle-mic" class="control-icon-btn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="toggle-camera" class="control-icon-btn">
+                        <i class="fas fa-video"></i>
+                    </button>
+                    <button id="leave-meeting" class="control-icon-btn leave-btn">
+                        <i class="fas fa-phone-slash"></i> Leave
+                    </button>
+                </div>
+                
+                <div class="meeting-chat">
+                    <div class="chat-header">Class Chat</div>
+                    <div id="meeting-chat-messages" class="chat-messages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" id="meeting-chat-input" placeholder="Type a message...">
+                        <button id="send-chat-message" class="chat-send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- About Section -->
+        <div class="about-container">
+            <h3 class="about-title">About EduQuest</h3>
+            <p class="about-text">
+                EduQuest is an interactive learning platform designed to make education fun and engaging for students of all ages. 
+                Our quizzes help identify learning styles and provide personalized feedback to enhance the learning experience.
+            </p>
+            <p class="about-text">
+                Created with ❤️ by: <span class="creators">Kritika Sharma</span>
+            </p>
+        </div>
+    </div>
+    
+    <!-- Enhanced Chatbot -->
+    <div id="chatbot-container">
+        <div id="chatbot-header">
+            <div id="chatbot-avatar">🐱</div>
+            <div id="chatbot-title">EduQuest Helper</div>
+            <button id="chatbot-close">×</button>
+        </div>
+        <div id="chatbot-messages">
+            <div class="chatbot-message bot-message">Hi there! I'm Kitty, your EduQuest helper. How can I assist you today?</div>
+        </div>
+        <div id="chatbot-input-container">
+            <input type="text" id="chatbot-input" placeholder="Ask me anything about EduQuest...">
+            <button id="chatbot-send">➤</button>
+        </div>
+    </div>
+    <button id="chatbot-toggle" class="cat-mascot">🐱</button>
+    
+    <!-- Mood Detection -->
+    <button id="mood-toggle">😊</button>
+    <div id="mood-detection-container">
+        <div id="mood-display">Mood: Neutral</div>
+        <video id="video-feed" autoplay playsinline></video>
+        <div id="attention-alert">Please pay attention to the quiz!</div>
+    </div>
+    
+    
+
+    <script src="app.js"></script>
+</body>
+</html> 
